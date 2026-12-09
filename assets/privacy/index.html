@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · HAX status</title>
+<meta name="description" content="What this status page does and doesn't collect.">
+<link rel="canonical" href="https://status.hax.cloud/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy · HAX status">
+<meta property="og:description" content="What this status page does and doesn't collect.">
+<meta property="og:url" content="https://status.hax.cloud/privacy/">
+<meta property="og:image" content="https://status.hax.cloud/logo-512.png">
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 46rem; margin: 0 auto; padding: 2rem 1rem; color: #1e1e1e; background: #fff; }
+a { color: #005fa9; }
+nav a { margin-right: 1rem; }
+@media (prefers-color-scheme: dark) { body { color: #f2f2f2; background: #1a1a1a; } a { color: #8ec5ff; } }
+</style>
+</head>
+<body>
+<nav aria-label="HAX status"><a href="/">Status</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav>
+<main>
+<h1>Privacy</h1>
+<p>HAX status doesn't set cookies, doesn't run analytics and doesn't track you. The HAX team collects nothing about the people who read this page.</p>
+<h2>What your browser does</h2>
+<ul>
+<li><strong>Loads status data from GitHub.</strong> The status table is built in your browser from files and API responses served by GitHub (api.github.com and raw.githubusercontent.com), so GitHub receives those requests. The page itself is served by GitHub Pages, which keeps its own server logs. Both are covered by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+<li><strong>Keeps a local copy.</strong> The page caches its files and recent results in your browser (a service worker and local storage) so it loads faster. That data stays on your device; clear it with your browser's site data settings.</li>
+<li><strong>Optional GitHub token.</strong> If GitHub's rate limit stops the page loading and you choose to paste a GitHub token to continue, it's stored only in your browser's local storage and sent only to GitHub. You can remove it from the same screen or by clearing site data.</li>
+</ul>
+<p>Questions: see <a href="/contact/">contact</a>.</p>
+</main>
+</body>
+</html>

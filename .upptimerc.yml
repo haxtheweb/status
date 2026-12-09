@@ -52,15 +52,35 @@ status-website:
   introMessage: Checks run every 15 minutes from GitHub Actions against both HAX CDNs and the HAX network's sites.
   # For search engines and agents: the status table is built in the browser,
   # so point non-JavaScript readers at the same data as plain files.
-  # assets/llms.txt is copied to the site root (status.hax.cloud/llms.txt).
+  # Files in assets/ are copied to the site root (llms.txt, llms.md,
+  # sitemap.xml, about/, contact/, privacy/).
   metaTags:
     - name: description
       content: Live uptime and response times for the HAX CDNs (cdn.hax.cloud, cdn.webcomponents.psu.edu) and the HAX network's sites, checked every 15 minutes.
   robotsText: |
     User-agent: *
     Allow: /
+
+    Sitemap: https://status.hax.cloud/sitemap.xml
+  # Identity, canonical and social metadata for search engines and agents.
+  customHeadHtml: |
+    <link rel="canonical" href="https://status.hax.cloud/">
+    <link rel="alternate" type="text/markdown" href="https://status.hax.cloud/llms.md">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HAX status">
+    <meta property="og:description" content="Live uptime and response times for the HAX CDNs and the HAX network's sites, checked every 15 minutes.">
+    <meta property="og:url" content="https://status.hax.cloud/">
+    <meta property="og:image" content="https://status.hax.cloud/logo-512.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HAX status","url":"https://status.hax.cloud/","description":"Live uptime and response times for the HAX CDNs (cdn.hax.cloud, cdn.webcomponents.psu.edu) and the HAX network's sites, checked every 15 minutes.","inLanguage":"en","publisher":{"@type":"Organization","name":"HAX The Web","url":"https://haxtheweb.org","logo":"https://status.hax.cloud/logo-512.png","sameAs":["https://hax.cloud","https://github.com/haxtheweb","https://www.linkedin.com/company/haxtheweb/","https://x.com/haxtheweb","https://discord.gg/aCGxmRHEJP"]}}</script>
+  # Plain text in the page's own HTML, so readers that don't run JavaScript
+  # still learn what the page is and where the data lives.
   customBodyHtml: |
-    <noscript><p>The status table needs JavaScript. The same data as plain files: <a href="https://raw.githubusercontent.com/haxtheweb/status/HEAD/history/summary.json">summary.json</a> (machine-readable) and the <a href="https://github.com/haxtheweb/status#readme">status table on GitHub</a>. Outages: <a href="https://github.com/haxtheweb/status/issues">github.com/haxtheweb/status/issues</a>.</p></noscript>
+    <section aria-labelledby="hax-status-about" style="max-width: 60rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6;">
+    <h2 id="hax-status-about">About this page</h2>
+    <p>HAX status checks the hosted parts of the HAX ecosystem every 15 minutes from GitHub Actions: both HAX CDNs (cdn.hax.cloud and its fallback, cdn.webcomponents.psu.edu, each through its element registry) and the network's sites (haxtheweb.org, hax.cloud, browser.hax.cloud, learn.hax.cloud, lab.hax.cloud, webcomponents.hax.cloud and hax.psu.edu).</p>
+    <p>If a HAX site or CDN fails for you but shows as up here, the problem is most likely on your side: your network, a proxy, DNS or a cache. When a check fails, an issue opens in <a href="https://github.com/haxtheweb/status/issues">haxtheweb/status</a> and closes itself when the service recovers.</p>
+    <p>The table above needs JavaScript. The same data is in plain files: <a href="https://raw.githubusercontent.com/haxtheweb/status/HEAD/history/summary.json">summary.json</a> (machine-readable), the <a href="https://github.com/haxtheweb/status#readme">status table on GitHub</a> and <a href="/llms.txt">llms.txt</a> for agents. More: <a href="/about/">about</a>, <a href="/contact/">contact</a>, <a href="/privacy/">privacy</a>.</p>
+    </section>
   navbar:
     - title: Status
       href: /
