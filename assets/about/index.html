@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About HAX status · HAX status</title>
+<meta name="description" content="What HAX status checks, how often, and where the data lives.">
+<link rel="canonical" href="https://status.hax.cloud/about/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About HAX status · HAX status">
+<meta property="og:description" content="What HAX status checks, how often, and where the data lives.">
+<meta property="og:url" content="https://status.hax.cloud/about/">
+<meta property="og:image" content="https://status.hax.cloud/logo-512.png">
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 46rem; margin: 0 auto; padding: 2rem 1rem; color: #1e1e1e; background: #fff; }
+a { color: #005fa9; }
+nav a { margin-right: 1rem; }
+@media (prefers-color-scheme: dark) { body { color: #f2f2f2; background: #1a1a1a; } a { color: #8ec5ff; } }
+</style>
+</head>
+<body>
+<nav aria-label="HAX status"><a href="/">Status</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav>
+<main>
+<h1>About HAX status</h1>
+<p>HAX status is the uptime page for the hosted parts of the <a href="https://haxtheweb.org">HAX</a> ecosystem. It runs on <a href="https://upptime.js.org">Upptime</a>, which uses GitHub Actions to check each service every 15 minutes and commits the results to the <a href="https://github.com/haxtheweb/status">haxtheweb/status</a> repository. The page itself is served from GitHub Pages, separately from the sites it watches.</p>
+<h2>What's checked</h2>
+<ul>
+<li><strong>cdn.hax.cloud</strong>: the primary HAX CDN, checked through its element registry, the file every HAX site's loader needs.</li>
+<li><strong>cdn.webcomponents.psu.edu</strong>: the fallback CDN that HAX's loader switches to when cdn.hax.cloud doesn't answer.</li>
+<li><strong>Sites</strong>: haxtheweb.org, hax.cloud, browser.hax.cloud, learn.hax.cloud, lab.hax.cloud, webcomponents.hax.cloud and hax.psu.edu.</li>
+</ul>
+<h2>What it's for</h2>
+<p>It's a quality control, not an alerting system. When a check fails, an issue opens in <a href="https://github.com/haxtheweb/status/issues">haxtheweb/status</a>, the outage is written up there, and the issue closes when the service recovers. If something fails for you but shows as up here, the cause is most likely your network, a proxy, DNS or a cache.</p>
+<h2>Data</h2>
+<p>Everything on the status page is also in plain files: <a href="https://raw.githubusercontent.com/haxtheweb/status/HEAD/history/summary.json">summary.json</a> has every check's current status, uptime and response time, and <a href="/llms.txt">llms.txt</a> describes it for agents.</p>
+</main>
+</body>
+</html>
