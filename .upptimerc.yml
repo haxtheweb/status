@@ -1,0 +1,56 @@
+# HAX status checks (haxtheweb/issues#3470, item 9: hosted services).
+# A quality control, not alerting: each check runs every 15 minutes, and a
+# failed check opens an issue in this repo that closes itself on recovery.
+# The outage write-up goes in that issue.
+#
+# Change checks here, never in .github/workflows: Upptime regenerates the
+# workflows from this file and from the upstream template.
+owner: haxtheweb
+repo: status
+
+workflowSchedule:
+  uptime: "*/15 * * * *"
+  # Upptime replaces .github/workflows from upstream on this schedule.
+  updateTemplate: "17 4 * * 1"
+
+sites:
+  # The magic script every HAX site loads first.
+  - name: CDN magic script (build.js)
+    url: https://cdn.hax.cloud/cdn/build.js
+    __dangerous__body_down_if_text_missing: "WCAutoloadRegistryFile"
+    maxResponseTime: 10000
+  # What build.js loads next: the autoloader and the element registry.
+  - name: CDN autoloader
+    url: https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js
+    __dangerous__body_down_if_text_missing: "customElements"
+    maxResponseTime: 10000
+  - name: CDN element registry
+    url: https://cdn.hax.cloud/cdn/wc-registry.json
+    __dangerous__body_down_if_text_missing: '"d-d-d"'
+    maxResponseTime: 10000
+  # A real element file, so a CDN that answers but serves empty or broken
+  # files still shows as down.
+  - name: CDN element (d-d-d)
+    url: https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/d-d-d.js
+    __dangerous__body_down_if_text_missing: "customElements.define"
+    maxResponseTime: 10000
+  - name: hax.cloud
+    url: https://hax.cloud
+  - name: browser.hax.cloud
+    url: https://browser.hax.cloud
+  # Add the Waypoint health endpoint once it exists.
+
+status-website:
+  # Served at haxtheweb.github.io/status. For a custom domain, add
+  # `cname: status.hax.cloud` and point DNS at GitHub Pages.
+  baseUrl: /status
+  name: HAX status
+  introTitle: "**HAX** service status"
+  introMessage: Checks run every 15 minutes from GitHub Actions against the HAX CDN, hax.cloud and browser.hax.cloud.
+  navbar:
+    - title: Status
+      href: /
+    - title: Issues
+      href: https://github.com/haxtheweb/issues
+    - title: GitHub
+      href: https://github.com/$OWNER/$REPO
