@@ -41,9 +41,11 @@ sites:
   # Add the Waypoint health endpoint once it exists.
 
 status-website:
-  # Served at haxtheweb.github.io/status. For a custom domain, add
-  # `cname: status.hax.cloud` and point DNS at GitHub Pages.
-  baseUrl: /status
+  # Served from GitHub Pages at status.hax.cloud (DNS: CNAME status ->
+  # haxtheweb.github.io). Upptime writes the CNAME file into gh-pages on each
+  # deploy, so the custom domain survives rebuilds. Kept off Vercel so the
+  # checks' commits don't trigger builds.
+  cname: status.hax.cloud
   name: HAX status
   introTitle: "**HAX** service status"
   introMessage: Checks run every 15 minutes from GitHub Actions against the HAX CDN, hax.cloud and browser.hax.cloud.
