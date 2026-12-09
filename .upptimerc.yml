@@ -50,6 +50,17 @@ status-website:
   name: HAX status
   introTitle: "**HAX** service status"
   introMessage: Checks run every 15 minutes from GitHub Actions against both HAX CDNs and the HAX network's sites.
+  # For search engines and agents: the status table is built in the browser,
+  # so point non-JavaScript readers at the same data as plain files.
+  # assets/llms.txt is copied to the site root (status.hax.cloud/llms.txt).
+  metaTags:
+    - name: description
+      content: Live uptime and response times for the HAX CDNs (cdn.hax.cloud, cdn.webcomponents.psu.edu) and the HAX network's sites, checked every 15 minutes.
+  robotsText: |
+    User-agent: *
+    Allow: /
+  customBodyHtml: |
+    <noscript><p>The status table needs JavaScript. The same data as plain files: <a href="https://raw.githubusercontent.com/haxtheweb/status/HEAD/history/summary.json">summary.json</a> (machine-readable) and the <a href="https://github.com/haxtheweb/status#readme">status table on GitHub</a>. Outages: <a href="https://github.com/haxtheweb/status/issues">github.com/haxtheweb/status/issues</a>.</p></noscript>
   navbar:
     - title: Status
       href: /
