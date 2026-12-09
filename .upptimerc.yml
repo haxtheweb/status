@@ -14,30 +14,31 @@ workflowSchedule:
   updateTemplate: "17 4 * * 1"
 
 sites:
-  # The magic script every HAX site loads first.
-  - name: CDN magic script (build.js)
-    url: https://cdn.hax.cloud/cdn/build.js
-    __dangerous__body_down_if_text_missing: "WCAutoloadRegistryFile"
-    maxResponseTime: 10000
-  # What build.js loads next: the autoloader and the element registry.
-  - name: CDN autoloader
-    url: https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js
-    __dangerous__body_down_if_text_missing: "customElements"
-    maxResponseTime: 10000
-  - name: CDN element registry
+  # One check per CDN: the element registry is the file every HAX site's
+  # loader needs, so if it answers with real registry content the CDN is up.
+  - name: cdn.hax.cloud
     url: https://cdn.hax.cloud/cdn/wc-registry.json
-    __dangerous__body_down_if_text_missing: '"d-d-d"'
+    __dangerous__body_down_if_text_missing: "@haxtheweb/"
     maxResponseTime: 10000
-  # A real element file, so a CDN that answers but serves empty or broken
-  # files still shows as down.
-  - name: CDN element (d-d-d)
-    url: https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/d-d-d.js
-    __dangerous__body_down_if_text_missing: "customElements.define"
+  # Fallback CDN that build.js switches to when cdn.hax.cloud doesn't answer.
+  - name: cdn.webcomponents.psu.edu
+    url: https://cdn.webcomponents.psu.edu/cdn/wc-registry.json
+    __dangerous__body_down_if_text_missing: "@haxtheweb/"
     maxResponseTime: 10000
+  - name: haxtheweb.org
+    url: https://haxtheweb.org
   - name: hax.cloud
     url: https://hax.cloud
   - name: browser.hax.cloud
     url: https://browser.hax.cloud
+  - name: learn.hax.cloud
+    url: https://learn.hax.cloud
+  - name: lab.hax.cloud
+    url: https://lab.hax.cloud
+  - name: webcomponents.hax.cloud
+    url: https://webcomponents.hax.cloud
+  - name: hax.psu.edu
+    url: https://hax.psu.edu
   # Add the Waypoint health endpoint once it exists.
 
 status-website:
@@ -48,7 +49,7 @@ status-website:
   cname: status.hax.cloud
   name: HAX status
   introTitle: "**HAX** service status"
-  introMessage: Checks run every 15 minutes from GitHub Actions against the HAX CDN, hax.cloud and browser.hax.cloud.
+  introMessage: Checks run every 15 minutes from GitHub Actions against both HAX CDNs and the HAX network's sites.
   navbar:
     - title: Status
       href: /
